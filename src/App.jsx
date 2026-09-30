@@ -79,7 +79,8 @@ const english = {
   'Jelajahi': 'Explore',
   'Dapatkan kabar terbaru': 'Stay in the loop',
   '© 2026 GetPaid. Hak cipta dilindungi.': '© 2026 GetPaid. All rights reserved.',
-  'Privasi · Ketentuan': 'Privacy · Terms',
+  'Kebijakan Privasi': 'Privacy Policy',
+  'Penghapusan Akun': 'Account Deletion',
 }
 
 function translateTree(node, language) {
@@ -319,7 +320,7 @@ function App() {
           <div><h4>Jelajahi</h4>{navItems[language].slice(0, 3).map(([label, id]) => <a key={id} href={`#${id}`}>{label}</a>)}</div>
           <div><h4>Dapatkan kabar terbaru</h4><form onSubmit={(e) => e.preventDefault()}><input type="email" aria-label={language === 'id' ? 'Alamat email' : 'Email address'} placeholder={language === 'id' ? 'Alamat email Anda' : 'Your email address'} /><button aria-label={language === 'id' ? 'Berlangganan' : 'Subscribe'}><ArrowRight size={17} /></button></form></div>
         </div>
-        <div className="page-shell footer-bottom"><span>© 2026 GetPaid. Hak cipta dilindungi.</span><span>Privasi · Ketentuan</span></div>
+        <div className="page-shell footer-bottom"><span>© 2026 GetPaid. Hak cipta dilindungi.</span><nav className="footer-legal" aria-label={language === 'id' ? 'Informasi privasi' : 'Privacy information'}><a href="/privacy-policy.html">Kebijakan Privasi</a><a href="/account-deletion.html">Penghapusan Akun</a></nav></div>
       </footer>
     </>
   )

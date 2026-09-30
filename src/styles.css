@@ -167,3 +167,7 @@ h1 em, h2 em { color: var(--coral); font-style: normal; }
   .impact-proof strong { font-size: 48px; }
   .testimonial-grid article { padding: 26px; }
 }
+
+.footer-legal { display: flex; flex-wrap: wrap; gap: 20px; }
+.footer-legal a { color: #c4cede; text-decoration: underline; text-underline-offset: 4px; }
+.footer-legal a:hover { color: white; }
