@@ -44,13 +44,13 @@ const english = {
   'GetPaid terintegrasi dengan sistem payroll Anda. Tanpa gangguan dan tanpa menambah pekerjaan.': 'GetPaid fits around your existing payroll. No disruption, no added workload.',
   'hari kerja': 'days worked',
   'Bekerja seperti biasa': 'Work as usual',
-  'Karyawan terus memperoleh upah setiap hari. GetPaid mencatat akumulasi upah dengan aman.': 'Employees continue earning every day. GetPaid securely tracks accrued wages.',
+  'Pemberi kerja menetapkan data upah harian dan limit pencairan karyawan.': 'Employers set employees’ daily wage figures and withdrawal limits.',
   'Dapat diakses': 'Available now',
   'Rp4,2 jt': '$420',
-  'Lihat gaji terkumpul': 'See what’s earned',
-  'Tampilan real-time menunjukkan jumlah gaji yang sudah dapat diakses.': 'A clear, real-time view shows how much pay is available to access.',
-  'Cair dalam hitungan menit': 'Access in moments',
-  'Pilih nominal dan terima langsung. Satu biaya tetap, tanpa biaya tersembunyi.': 'Choose an amount and receive it directly. One flat fee, no hidden surprises.',
+  'Cek nominal yang tersedia': 'Check the amount available',
+  'GetPaid menghitung nominal yang dapat diajukan berdasarkan data dan limit dari pemberi kerja.': 'GetPaid calculates the amount you can request using your employer’s data and limits.',
+  'Ajukan pencairan': 'Request a withdrawal',
+  'Biaya 4% dari nominal pengajuan, dengan minimum Rp15.000. Dana ditransfer setelah pengajuan disetujui.': 'The fee is 4% of the requested amount, with a minimum of IDR 15,000. Funds are transferred after approval.',
   'Jelajahi GetPaid untuk perusahaan': 'Explore GetPaid for business',
   'Mengapa GetPaid': 'Why GetPaid',
   'Baik untuk karyawan.': 'Good for people.',
@@ -59,7 +59,7 @@ const english = {
   'Bukan pinjaman': 'Not a loan',
   'Tanpa bunga, tanpa denda, dan tanpa utang. Karyawan hanya mengakses upah yang sudah mereka hasilkan.': 'No interest, no late fees and no debt. Employees access only the wages they have already earned.',
   'Kapan pun dibutuhkan': 'On demand',
-  'Permintaan diproses dalam hitungan menit, memberi karyawan jaring pengaman finansial yang bermartabat.': 'Requests are processed in moments, giving employees a dignified financial safety net when it matters.',
+  'Pemberi kerja dapat mengatur persetujuan otomatis atau meninjau pengajuan secara manual.': 'Employers can enable automatic approval or review requests manually.',
   'Kesejahteraan meningkat': 'Better wellbeing',
   'Kurangi tekanan finansial dan bangun tim yang lebih fokus, produktif, dan loyal.': 'Reduce financial stress and build a more focused, productive and loyal workforce.',
   'Dibangun untuk': 'Built for the',
@@ -79,6 +79,7 @@ const english = {
   'Jelajahi': 'Explore',
   'Dapatkan kabar terbaru': 'Stay in the loop',
   '© 2026 GetPaid. Hak cipta dilindungi.': '© 2026 GetPaid. All rights reserved.',
+  'Syarat dan Ketentuan': 'Terms and Conditions',
   'Kebijakan Privasi': 'Privacy Policy',
   'Penghapusan Akun': 'Account Deletion',
 }
@@ -104,7 +105,7 @@ const benefits = [
   {
     icon: Clock3,
     title: 'Kapan pun dibutuhkan',
-    text: 'Permintaan diproses dalam hitungan menit, memberi karyawan jaring pengaman finansial yang bermartabat.',
+    text: 'Pemberi kerja dapat mengatur persetujuan otomatis atau meninjau pengajuan secara manual.',
     tone: 'peach',
   },
   {
@@ -183,7 +184,7 @@ function PayCard({ language }) {
       <div className="orbit orbit-one" />
       <div className="orbit orbit-two" />
       <div className="float-pill float-left"><Sparkles size={15} /> {isIndonesian ? 'Tanpa bunga' : 'Zero interest'}</div>
-      <div className="float-pill float-right"><Check size={15} /> {isIndonesian ? 'Cair dalam menit' : 'Ready in minutes'}</div>
+      <div className="float-pill float-right"><Check size={15} /> {isIndonesian ? 'Cair setelah disetujui' : 'Paid after approval'}</div>
       <div className="phone">
         <div className="phone-top"><span /><span /></div>
         <div className="phone-content">
@@ -271,9 +272,9 @@ function App() {
               <p>GetPaid terintegrasi dengan sistem payroll Anda. Tanpa gangguan dan tanpa menambah pekerjaan.</p>
             </div>
             <div className="steps">
-              <article><span className="step-index">1</span><div className="step-visual calendar"><div className="cal-top"><i /><i /></div><strong>12</strong><span>hari kerja</span></div><h3>Bekerja seperti biasa</h3><p>Karyawan terus memperoleh upah setiap hari. GetPaid mencatat akumulasi upah dengan aman.</p></article>
-              <article><span className="step-index">2</span><div className="step-visual amount"><span>Dapat diakses</span><strong>Rp4,2 jt</strong><div><i /></div></div><h3>Lihat gaji terkumpul</h3><p>Tampilan real-time menunjukkan jumlah gaji yang sudah dapat diakses.</p></article>
-              <article><span className="step-index">3</span><div className="step-visual transfer"><i><Banknote /></i><span className="transfer-line" /><i><Check /></i></div><h3>Cair dalam hitungan menit</h3><p>Pilih nominal dan terima langsung. Satu biaya tetap, tanpa biaya tersembunyi.</p></article>
+              <article><span className="step-index">1</span><div className="step-visual calendar"><div className="cal-top"><i /><i /></div><strong>12</strong><span>hari kerja</span></div><h3>Bekerja seperti biasa</h3><p>Pemberi kerja menetapkan data upah harian dan limit pencairan karyawan.</p></article>
+              <article><span className="step-index">2</span><div className="step-visual amount"><span>Dapat diakses</span><strong>Rp4,2 jt</strong><div><i /></div></div><h3>Cek nominal yang tersedia</h3><p>GetPaid menghitung nominal yang dapat diajukan berdasarkan data dan limit dari pemberi kerja.</p></article>
+              <article><span className="step-index">3</span><div className="step-visual transfer"><i><Banknote /></i><span className="transfer-line" /><i><Check /></i></div><h3>Ajukan pencairan</h3><p>Biaya 4% dari nominal pengajuan, dengan minimum Rp15.000. Dana ditransfer setelah pengajuan disetujui.</p></article>
             </div>
             <div className="center-action"><a className="button button-dark" href="#connect">Jelajahi GetPaid untuk perusahaan <ArrowRight size={18} /></a></div>
           </div>
@@ -320,7 +321,14 @@ function App() {
           <div><h4>Jelajahi</h4>{navItems[language].slice(0, 3).map(([label, id]) => <a key={id} href={`#${id}`}>{label}</a>)}</div>
           <div><h4>Dapatkan kabar terbaru</h4><form onSubmit={(e) => e.preventDefault()}><input type="email" aria-label={language === 'id' ? 'Alamat email' : 'Email address'} placeholder={language === 'id' ? 'Alamat email Anda' : 'Your email address'} /><button aria-label={language === 'id' ? 'Berlangganan' : 'Subscribe'}><ArrowRight size={17} /></button></form></div>
         </div>
-        <div className="page-shell footer-bottom"><span>© 2026 GetPaid. Hak cipta dilindungi.</span><nav className="footer-legal" aria-label={language === 'id' ? 'Informasi privasi' : 'Privacy information'}><a href="/privacy-policy.html">Kebijakan Privasi</a><a href="/account-deletion.html">Penghapusan Akun</a></nav></div>
+        <div className="page-shell footer-bottom">
+          <span>© 2026 GetPaid. Hak cipta dilindungi.</span>
+          <nav className="footer-legal" aria-label={language === 'id' ? 'Informasi hukum' : 'Legal information'}>
+            <a href="/terms-and-conditions.html">Syarat dan Ketentuan</a>
+            <a href="/privacy-policy.html">Kebijakan Privasi</a>
+            <a href="/account-deletion.html">Penghapusan Akun</a>
+          </nav>
+        </div>
       </footer>
     </>
   )
